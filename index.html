@@ -34,12 +34,13 @@
 
 		<br>
 
-		Link to webpage: (TODO) <a href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to webpage: <a
+			href="https://cal-cs184-student.github.io/hw4-sleep-writeup/">cal-cs184-student.github.io/hw4-sleep-writeup/</a>
 
 		<br>
 
-		Link to GitHub repository: (TODO) <a
-			href="https://cs184.eecs.berkeley.edu/fa26">cs184.eecs.berkeley.edu/fa26</a>
+		Link to GitHub repository: <a
+			href="https://github.com/cal-cs184-student/hw4-sleep">github.com/cal-cs184-student/hw4-sleep</a>
 
 		<figure>
 			<img src="assets/clothsim.png" alt="Cloth draped over sphere" style="width:70%" />
@@ -396,6 +397,67 @@
 					<td style="text-align: center;">
 						<img src="assets/pt5-mirror-cloth.png" width="400px" />
 						<figcaption>mirror on the cloth on the sphere</figcaption>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<br>
+
+		<h3>Fake Subsurface Scattering Shader</h3>
+
+		<p>
+			Real subsurface scattering simulates light entering a material, scattering inside it, and exiting somewhere
+			else. That usually takes extra render passes, such as depth maps from the light. That's too much lol. My
+			shader approximates the visible effects in a single fragment shader pass, using only the existing uniforms.
+		</p>
+
+		<p>
+			The first effect is wrap lighting. Instead of cutting diffuse light off sharply where a surface turns away
+			from the light, the shader lets the light wrap a little past that edge. The extra light is tinted a warm
+			scatter color, so the folds look softly lit from within instead of falling off to grey.
+		</p>
+
+		<p>
+			The second effect is back-light translucency. When the camera looks toward the light through the cloth, the
+			shader adds a glow. The glow is brightest when the viewer, the cloth and the light line up, and it is bent
+			slightly by the surface normal so it follows the shape of the folds.
+		</p>
+
+		<p>
+			The height map serves as a fake thickness, so thinner regions glow slightly more. Silhouettes and folds seen
+			edge-on also glow more strongly, because light crosses less material there.
+		</p>
+
+		<p>
+			Where the glow is strongest, the color shifts from the deep scatter tint toward a pale warm white, which
+			reads as light shining through.
+		</p>
+
+		<p>
+			Finally, the cloth is shaded on both sides, has a soft, broad highlight for a fabric look, and goes through
+			simple tone mapping and gamma correction so bright areas don't blow out.
+		</p>
+
+		<p>
+			Seen from the front, the effect is subtle: warm, soft shading in the folds. When the cloth is lit from
+			behind, it glows like thin silk held up to a lamp.
+		</p>
+
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+				<tr>
+					<td style="text-align: center;">
+						<img src="assets/SSS-top.png" width="400px" />
+						<figcaption>the effects aren't very visible because we're viewing from the front where the light hits</figcaption>
+					</td>
+					<td style="text-align: center;">
+						<img src="assets/SSS-middle.png" width="400px" />
+						<figcaption>the transition between normal and glowy is apparent from the side</figcaption>
+					</td>
+					<td style="text-align: center;">
+						<img src="assets/SSS-back.png" width="400px" />
+						<figcaption>this is the most glowy/translucent looking because we're viewing from the back of where the light hits</figcaption>
 					</td>
 				</tr>
 			</table>
